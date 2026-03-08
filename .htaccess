@@ -1,0 +1,10 @@
+# Rediriger toutes les requêtes vers le dossier public
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+ 
+    # Rediriger vers public/ si on accède à la racine
+    RewriteRule ^$ public/ [L]
+ 
+    # Rediriger toutes les autres requêtes vers public/
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
